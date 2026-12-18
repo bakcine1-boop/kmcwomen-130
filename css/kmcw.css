@@ -120,3 +120,21 @@
 .lamp-epi h2 br{display:inline}
 .lamp-epi .flame{display:block;left:auto}
 .lamp-hero{overflow:hidden}html,body{overflow-x:clip}
+
+/* 2026-12-18 검수: 제목 글꼴(나눔명조)로 남부연회 페이지(고운바탕)와 구별, 모바일 영상 목록 */
+:root{--serif:"Nanum Myeongjo","Noto Serif KR",serif}
+.h2,.hero h1{letter-spacing:-.03em}
+.vids.three{grid-template-columns:repeat(3,1fr);margin-top:28px}
+@media (max-width:760px){
+  .hero .kicker{font-size:12px}
+  .vids.three{grid-template-columns:1fr;gap:18px}
+  .vids.three>div{display:grid;grid-template-columns:46% 1fr;gap:14px;align-items:center}
+  .vids.three .vmeta{margin-top:0}
+}
+
+/* 2026-12-18 2차: 인물 초상은 원본보다 키우지 않고 종이 바탕 위 가운데 */
+.card .ph.port{display:flex;align-items:center;justify-content:center;padding:18px 18px 30px}
+.card .ph.port img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 6px 18px rgba(20,20,20,.18);filter:grayscale(1) contrast(1.04)}
+.card .ph.port.paint img{filter:grayscale(.55) sepia(.15)}
+.card .ph .cr{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.01em;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card h3 .hanja{font-size:.6em;color:var(--muted);margin-left:6px;font-weight:400}
