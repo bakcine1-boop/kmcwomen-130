@@ -138,3 +138,82 @@
 .card .ph.port.paint img{filter:grayscale(.55) sepia(.15)}
 .card .ph .cr{position:absolute;left:0;right:0;bottom:7px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.01em;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card h3 .hanja{font-size:.6em;color:var(--muted);margin-left:6px;font-weight:400}
+
+/* ===== 3차 보강: 역대 회장 · 사진첩 · 기념의 해 · 퀴즈 · 영상 자리 ===== */
+.reg-early{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+.register .reg-grp{margin-top:56px;border-top:1px solid var(--line-n);padding-top:22px}
+.register .reg-grp h3{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--brass-2);letter-spacing:.02em;margin:0 0 22px}
+.register ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:28px 20px}
+.register li{display:flex;flex-direction:column;gap:4px}
+.register .rp{width:86px;height:109px;background:#0B0F18;border:1px solid var(--line-n);margin-bottom:8px;overflow:hidden;display:grid;place-items:center}
+.register .rp img{width:86px;height:109px;object-fit:cover;filter:grayscale(1) sepia(.18) contrast(1.02);opacity:.92}
+.register .mono{font-family:var(--serif);font-size:30px;color:var(--on-night-2)}
+.register li b{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--on-night)}
+.reg-early ol{grid-template-columns:repeat(3,1fr)}
+.register li span{font-size:13px;color:var(--on-night-2);letter-spacing:.01em}
+
+.album{position:relative}
+.era-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:40px 0 30px}
+.era-tabs button{font:inherit;font-size:14px;padding:9px 16px;border:1px solid var(--line);background:transparent;color:var(--ink-2);border-radius:999px;cursor:pointer}
+.era-tabs button[aria-selected="true"]{background:var(--ink);color:var(--hanji);border-color:var(--ink)}
+.ph-wall{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 18px;align-items:end}
+.ph-card{margin:0;display:flex;flex-direction:column}
+.ph-card[hidden]{display:none}
+.ph-open{display:block;width:100%;padding:0;border:0;background:#DDD8CB;cursor:zoom-in}
+.ph-open img{display:block;width:100%;height:auto;filter:grayscale(.15) sepia(.12)}
+.ph-card figcaption{font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.5}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(11,15,24,.94);display:grid;place-items:center;padding:24px}
+.lightbox[hidden]{display:none}
+.lightbox figure{margin:0;max-width:min(92vw,820px);text-align:center}
+.lightbox img{max-width:100%;max-height:78vh;width:auto;height:auto;image-rendering:auto}
+.lightbox figcaption{color:var(--on-night);font-size:15px;margin-top:14px}
+.lb-close{position:absolute;top:18px;right:22px;font:inherit;font-size:14px;color:var(--on-night);background:transparent;border:1px solid var(--line-n);padding:8px 14px;cursor:pointer}
+
+.years{position:relative}
+.yrs{list-style:none;margin:48px 0 0;padding:0;border-left:1px solid var(--line);}
+.yrs li{position:relative;padding:0 0 34px 34px;display:grid;grid-template-columns:110px 1fr;column-gap:24px}
+.yrs li::before{content:"";position:absolute;left:-5px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--hanji);border:1.5px solid var(--brass)}
+.yrs li.now::before{background:var(--brass);box-shadow:0 0 0 6px rgba(183,100,42,.16)}
+.yrs b{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--brass);line-height:1.1;grid-row:span 2}
+.yrs h3{font-family:var(--serif);font-weight:500;font-size:20px;margin:2px 0 6px}
+.yrs p{margin:0;color:var(--ink-2);font-size:15.5px;max-width:36em}
+
+.slot{margin-top:56px;border:1px dashed rgba(232,176,122,.45);padding:34px clamp(20px,4vw,48px);background:linear-gradient(135deg,rgba(232,176,122,.06),transparent 60%)}
+.slot-k{font-size:12px;letter-spacing:.2em;color:var(--brass-2);margin:0 0 10px}
+.slot-t{font-family:var(--serif);font-size:clamp(20px,2.2vw,26px);color:var(--on-night);margin:0 0 10px}
+.slot p:last-child{color:var(--on-night-2);margin:0;max-width:44em}
+
+.quiz{background:var(--hanji-2)}
+.qz{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,80px);align-items:start}
+.qbox{background:var(--hanji);border:1px solid var(--line);padding:clamp(22px,3vw,40px);min-height:330px}
+.qn{font-size:13px;letter-spacing:.18em;color:var(--brass);margin:0 0 12px}
+.qq{font-family:var(--serif);font-size:clamp(19px,1.8vw,23px);line-height:1.5;margin:0 0 20px}
+.qa{display:grid;gap:10px}
+.qa button{font:inherit;font-size:15.5px;text-align:left;padding:13px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.qa button:hover{border-color:var(--brass)}
+.qa button.ok{border-color:#3E6B4E;background:#EEF4EF}
+.qa button.no{border-color:#9A3A2A;background:#F7ECE9}
+.qa button:disabled{cursor:default}
+.qf{font-size:14.5px;color:var(--ink-2);margin:16px 0 0;min-height:1.5em}
+.qnext{margin-top:14px;font:inherit;font-size:14px;padding:10px 18px;background:var(--ink);color:var(--hanji);border:0;cursor:pointer}
+
+@media (max-width:760px){
+  .register ol{grid-template-columns:repeat(2,1fr);gap:24px 14px}
+  .ph-wall{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .reg-early{grid-template-columns:1fr}
+  .ph-card figcaption{font-size:12.5px}
+  .era-tabs button{font-size:13px;padding:8px 12px}
+  .yrs li{grid-template-columns:1fr;padding-left:24px}
+  .yrs b{font-size:24px;grid-row:auto;margin-bottom:4px}
+  .qz{grid-template-columns:1fr}
+}
+
+/* 첫 화면: 등잔불 아래 놓인 일곱 장의 옛 사진 */
+.hero-prints{position:absolute;right:clamp(24px,5vw,88px);bottom:calc(150px + 2vh);width:min(40vw,580px);display:grid;grid-template-columns:repeat(4,1fr);gap:12px 10px;z-index:-1}
+.hero-prints .hp{margin:0;background:#D9CFBC;padding:4px 4px 0;box-shadow:0 10px 24px rgba(0,0,0,.5);transform:rotate(var(--r,0deg));opacity:.7}
+.hero-prints .hp img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1) sepia(.5) brightness(.8) contrast(1.05)}
+.hero-prints figcaption{font-size:12px;color:#3E3224;padding:4px 2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-prints .hp0{--r:-.8deg}.hero-prints .hp1{--r:.6deg}.hero-prints .hp2{--r:-.4deg}.hero-prints .hp3{--r:.8deg}
+.hero-prints .hp4{--r:.5deg;transform:translateX(50%) rotate(var(--r))}.hero-prints .hp5{--r:-.6deg;transform:translateX(50%) rotate(var(--r))}.hero-prints .hp6{--r:.4deg;transform:translateX(50%) rotate(var(--r))}
+@media (max-width:1023px){.hero-prints{display:none}}
+@media (max-height:760px){.hero-prints{display:none}}
