@@ -22,39 +22,39 @@
     lb.addEventListener('click', e => { if (e.target === lb) close(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
   }
-  // quiz
-  const Q = [
-    ['1897년 10월 31일, 여선교회의 모체가 된 모임이 처음 열린 곳은?', ['정동교회', '상동교회', '대전중앙교회', '배화학당'], 0, '정동교회에서 조직된 조이스회(Joyce Chapter)가 여선교회의 모체입니다.'],
-    ['처음 모임의 이름은 무엇이었을까요?', ['보호여회', '조이스회', '부녀회', '전도부인회'], 1, '조이스회로 시작해 보호여회, 여선교회, 부녀회를 거쳐 다시 여선교회가 되었습니다.'],
-    ['1953년 대전중앙교회에서 열린 전국연합회가 결의한 일은?', ['연합회관 건축', '해외 선교사 첫 파송', '부녀회 이름을 다시 여선교회로', '청소녀선교회 창립'], 2, '1949년 ‘부녀회’로 바뀐 이름을 1953년 대전에서 여선교회로 되돌리기로 결의했습니다.'],
-    ['이화학당 보호여회의 첫 회장으로 연합회 명부에 오른 사람은?', ['하란사', '김세지', '여메례', '홍에스더'], 2, '연합회 역대 회장 명부는 보호여회 제1대 회장을 여메례(1900)로 적고 있습니다.'],
-    ['창립 130주년이 되는 날은 언제일까요?', ['2027년 10월 31일', '2027년 4월 5일', '2026년 10월 22일', '2028년 10월 31일'], 0, '1897년 10월 31일로부터 만 130년, 2027년 10월 31일(주일)입니다.']
-  ];
-  const qn = $('#qn'), qq = $('#qq'), qa = $('#qa'), qf = $('#qf'), nx = $('#qnext');
-  if (!qq) return;
-  let i = 0, score = 0;
-  const show = () => {
-    const [q, opts, ans, why] = Q[i];
-    qn.textContent = `${i + 1} / ${Q.length}`; qq.textContent = q; qf.textContent = ''; nx.hidden = true; qa.innerHTML = '';
-    opts.forEach((o, k) => {
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = o;
+  // 이름 제자리 찾기
+  const tagsEl = $('#ngTags'), slotsEl = $('#ngSlots'), msg = $('#ngMsg'), reset = $('#ngReset');
+  if (!tagsEl) return;
+  const N = [['1897', '조이스회', '엡웟청년회 여성지회로 시작'], ['1900', '보호여회', '장년 여성들의 구제·전도 모임'], ['1916', '여선교회', '전국 공식 명칭'], ['1941', '부인회', '일제의 압력으로 바뀐 이름'], ['1949', '부녀회', '총리원 부녀국 설치로 바뀐 이름']];
+  let pick = null, done = 0;
+  const build = () => {
+    pick = null; done = 0; tagsEl.innerHTML = ''; slotsEl.innerHTML = '';
+    msg.textContent = '이름표를 먼저 고르세요.';
+    const order = N.map((x, i) => i).sort(() => Math.random() - .5);
+    order.forEach(i => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = N[i][1]; b.dataset.i = i; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => { pick = i; $$('button', tagsEl).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); msg.textContent = `‘${N[i][1]}’. 이 이름이 처음 쓰인 해를 누르세요.`; });
+      tagsEl.appendChild(b);
+    });
+    N.forEach(([y], i) => {
+      const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button';
+      b.innerHTML = `<span class="lp" aria-hidden="true"></span><span class="y">${y}</span><span class="nm">?</span>`;
+      b.setAttribute('aria-label', `${y}년 자리`);
       b.addEventListener('click', () => {
-        $$('button', qa).forEach(x => x.disabled = true);
-        qa.children[ans].classList.add('ok');
-        if (k === ans) { score++; qf.textContent = '맞았습니다. ' + why; } else { b.classList.add('no'); qf.textContent = '정답은 ‘' + opts[ans] + '’입니다. ' + why; }
-        nx.hidden = false; nx.textContent = i < Q.length - 1 ? '다음 문제' : '결과 보기';
+        if (li.classList.contains('ok')) return;
+        if (pick === null) { msg.textContent = '이름표를 먼저 고르세요.'; return; }
+        if (pick === i) {
+          li.classList.add('ok'); $('.nm', b).textContent = N[i][1]; b.setAttribute('aria-label', `${y}년 ${N[i][1]}`);
+          const t = $(`button[data-i="${i}"]`, tagsEl); t && t.remove(); pick = null; done++;
+          msg.textContent = done < N.length ? `맞았습니다. ${y}년, ${N[i][1]}: ${N[i][2]}.` : '다섯 등잔에 모두 불이 켜졌습니다. 1951~1953년 여선교회는 이 이름을 다시 되찾았습니다.';
+        } else {
+          li.classList.remove('no'); void li.offsetWidth; li.classList.add('no');
+          msg.textContent = `‘${N[pick][1]}’은 ${y}년의 이름이 아닙니다. 다시 골라 보세요.`;
+        }
       });
-      qa.appendChild(b);
+      li.appendChild(b); slotsEl.appendChild(li);
     });
   };
-  let done = false;
-  nx.addEventListener('click', () => {
-    if (done) { done = false; i = 0; score = 0; show(); return; }
-    if (i < Q.length - 1) { i++; show(); return; }
-    done = true;
-    qn.textContent = '결과'; qq.textContent = `다섯 문제 가운데 ${score}문제를 맞혔습니다.`;
-    qa.innerHTML = ''; qf.textContent = '1897년 정동의 스물일곱 명에서 시작된 이야기를 다음 세대와 함께 이어 가 주세요.';
-    nx.textContent = '처음부터 다시';
-  });
-  show();
+  reset.addEventListener('click', build);
+  build();
 })();
