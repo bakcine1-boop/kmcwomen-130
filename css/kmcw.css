@@ -122,7 +122,7 @@
 .lamp-hero{overflow:hidden}html,body{overflow-x:clip}
 
 /* 2026-12-18 검수: 제목 글꼴(나눔명조)로 남부연회 페이지(고운바탕)와 구별, 모바일 영상 목록 */
-:root{--serif:"Nanum Myeongjo","Noto Serif KR",serif}
+:root{--serif:"Nanum Myeongjo","AppleMyungjo",serif}
 .h2,.hero h1{letter-spacing:-.03em}
 .vids.three{grid-template-columns:repeat(3,1fr);margin-top:28px}
 @media (max-width:760px){
@@ -217,3 +217,134 @@
 .hero-prints .hp4{--r:.5deg;transform:translateX(50%) rotate(var(--r))}.hero-prints .hp5{--r:-.6deg;transform:translateX(50%) rotate(var(--r))}.hero-prints .hp6{--r:.4deg;transform:translateX(50%) rotate(var(--r))}
 @media (max-width:1023px){.hero-prints{display:none}}
 @media (max-height:760px){.hero-prints{display:none}}
+
+/* ===== 5차 (2026-12-19): 씨줄 다섯 올 연대기 · 글자 영상 표지 · 이름 제자리 찾기 · 판권 ===== */
+:root{--tone:grayscale(1) sepia(.22) contrast(1.04)}
+.hero .scroll{display:none}
+.portrait.small-print{max-width:300px;justify-self:end}
+.portrait.small-print img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;filter:var(--tone)}
+.portrait.small-print figcaption{font-size:13px}
+.duo{max-width:440px}
+.duo img{aspect-ratio:auto;height:auto;filter:var(--tone)}
+.card .ph.port img{filter:var(--tone)}
+.ph-open img{filter:var(--tone)}
+.register .rp img{filter:var(--tone)}
+
+/* 연대기: 베틀 */
+.loom{background:var(--hanji);position:relative;overflow:hidden;padding-bottom:clamp(80px,10vw,140px)}
+.loom .warp{position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(58,66,86,.075) 0 1px,transparent 1px calc(100%/11));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 88%,transparent)}
+.wefts{position:relative;max-width:1240px;margin:clamp(40px,6vw,80px) auto 0;padding:0 var(--gut)}
+.weft{position:relative;padding:0 0 clamp(64px,8vw,110px)}
+.weft .thread{position:relative;height:14px;margin:0 0 22px}
+.weft .thread::before{content:"";position:absolute;left:22px;right:0;top:6px;height:2px;
+  background:repeating-linear-gradient(90deg,#C26A2C 0 calc(100%/11 - 10px),transparent calc(100%/11 - 10px) calc(100%/11));opacity:.8}
+.weft .lamp{position:absolute;left:0;top:-3px;width:12px;height:19px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;
+  background:radial-gradient(60% 70% at 50% 70%,#FFF4DE 0%,#F2B46E 45%,#C9662A 100%);box-shadow:0 0 0 rgba(232,150,80,0);transition:box-shadow 1.2s var(--ease)}
+.weft.in .lamp{box-shadow:0 0 18px 4px rgba(232,150,80,.45)}
+.weft .when{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 20px}
+.weft .ol{font-family:var(--serif);font-size:15px;color:var(--seal);letter-spacing:.14em}
+.weft .span{font-family:var(--serif);font-size:clamp(22px,2.2vw,28px);color:var(--ink);letter-spacing:.02em}
+.weft .tag{font-size:14px;color:var(--muted);letter-spacing:.04em;padding-left:16px;border-left:1px solid var(--line)}
+.weft-body{display:grid;grid-template-columns:minmax(0,var(--fw,440px)) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.weft.r .weft-body{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+.weft.r .tp{order:2}
+.tp{margin:0;max-width:var(--w);width:100%}
+.tp img{display:block;width:100%;height:auto;filter:var(--tone);background:#DDD8CB}
+.tp figcaption{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.55}
+.weft .tx h3{font-family:var(--serif);font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.35;letter-spacing:-.02em;margin:0 0 16px}
+.weft .tx p{color:var(--ink-2);font-size:16.5px;max-width:34em;margin:0}
+.knots{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.knots li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink-2);position:relative}
+.knots b{font-family:var(--serif);font-weight:400;color:var(--seal);font-size:16px}
+.loom .src{margin-top:0}
+
+/* 오늘의 사업: 글자 매듭 */
+.works{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:2px solid var(--brass)}
+.works li{padding:22px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}
+.works li:last-child{border-right:0;margin-right:0}
+.works li b{font-size:13px;letter-spacing:.18em;color:var(--seal);font-weight:500}
+.works h3{font-weight:700;margin:8px 0 8px}
+
+/* 영상 글자 표지 */
+.yt .poster{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(16px,2.4vw,30px);
+  background:radial-gradient(70% 90% at 80% 20%,rgba(232,176,122,.16),transparent 60%),repeating-linear-gradient(90deg,rgba(237,234,227,.05) 0 1px,transparent 1px 34px),#151B29;color:var(--on-night);text-align:left}
+.yt .poster .pk{font-style:normal;font-size:12.5px;letter-spacing:.2em;color:var(--brass-2)}
+.yt .poster b{font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.3vw,32px);line-height:1.25;margin:6px 0 4px;letter-spacing:-.01em}
+.yt .poster em{font-style:normal;font-size:13.5px;color:var(--on-night-2)}
+.yt .poster .pf{position:absolute;right:clamp(16px,2.4vw,30px);top:clamp(16px,2.4vw,30px);width:10px;height:16px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;background:radial-gradient(60% 70% at 50% 70%,#FFF4DE,#F2B46E 50%,#C9662A);box-shadow:0 0 14px 3px rgba(232,150,80,.4)}
+.side .yt .poster b,.vids.three .yt .poster b{font-size:clamp(17px,1.5vw,21px)}
+.side .yt .poster em,.vids.three .yt .poster em{font-size:12.5px}
+
+/* 이름 제자리 찾기 */
+.namegame{background:var(--hanji-2)}
+.ng{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(32px,5vw,80px);align-items:start}
+.ng-help{font-size:14.5px;color:var(--muted);margin-top:14px}
+.ng-board{background:var(--hanji);border-top:2px solid var(--ink);padding:clamp(20px,3vw,36px) 0 0}
+.ng-tags{display:flex;flex-wrap:wrap;gap:10px;min-height:48px;padding:0 clamp(16px,2.4vw,28px)}
+.ng-tags button{font:inherit;font-family:var(--serif);font-size:18px;padding:9px 18px;border:1px solid var(--ink-2);background:transparent;color:var(--ink);cursor:pointer;border-radius:2px}
+.ng-tags button[aria-pressed="true"]{background:var(--ink);color:var(--hanji)}
+.ng-slots{list-style:none;margin:24px 0 0;padding:0}
+.ng-slots li{border-top:1px solid var(--line)}
+.ng-slots button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:22px 74px 1fr;align-items:center;gap:14px;padding:14px clamp(16px,2.4vw,28px);cursor:pointer}
+.ng-slots button:focus-visible{outline:2px solid var(--brass);outline-offset:-2px}
+.ng-slots .lp{width:10px;height:16px;border-radius:50% 50% 50% 50%/64% 64% 36% 36%;border:1px solid var(--faint);justify-self:center}
+.ng-slots .y{font-family:var(--serif);font-size:20px;color:var(--ink-2)}
+.ng-slots .nm{font-family:var(--serif);font-size:19px;color:var(--faint)}
+.ng-slots li.ok .lp{border-color:transparent;background:radial-gradient(60% 70% at 50% 70%,#FFF4DE,#F2B46E 50%,#C9662A);box-shadow:0 0 12px 3px rgba(232,150,80,.45)}
+.ng-slots li.ok .nm{color:var(--ink)}
+.ng-slots li.no button{animation:ngno .4s}
+@keyframes ngno{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.ng-msg{font-size:15px;color:var(--ink-2);margin:0;padding:16px clamp(16px,2.4vw,28px);border-top:1px solid var(--line);min-height:1.6em}
+.ng-reset{font:inherit;font-size:14px;margin:0 clamp(16px,2.4vw,28px) 24px;padding:8px 16px;background:transparent;border:1px solid var(--line);color:var(--ink-2);cursor:pointer}
+
+/* 맺음: 남은 날과 2027 */
+.lamp-epi .till{font-family:var(--serif);font-size:clamp(18px,1.8vw,22px);color:var(--on-night);margin-top:34px}
+.lamp-epi .till b{color:#F3D9B8;font-weight:400}
+.lamp-epi .theme{display:grid;grid-template-columns:repeat(3,1fr);gap:0;max-width:860px;margin:44px auto 0;border-top:1px solid var(--line-n);text-align:left}
+.lamp-epi .theme div{padding:18px 18px 0;border-right:1px solid var(--line-n)}
+.lamp-epi .theme div:last-child{border-right:0}
+.lamp-epi .theme dt{font-size:12.5px;letter-spacing:.18em;color:#E8B07A;margin-bottom:6px}
+.lamp-epi .theme dd{margin:0;font-family:var(--serif);font-size:17px;color:var(--on-night);line-height:1.5}
+.lamp-epi .theme small{display:block;font-family:var(--sans);font-size:13px;color:var(--on-night-2);margin-top:4px}
+.lamp-epi .sig{margin-top:56px}
+
+/* 판권 */
+footer.colophon{background:#0D111A;color:var(--on-night-2);padding:clamp(70px,9vw,120px) 0 64px;border-top:1px solid var(--line-n)}
+.colophon .wrap{max-width:760px}
+.colophon .col-k{font-size:12.5px;letter-spacing:.3em;color:#E8B07A;margin:0 0 14px}
+.colophon .col-t{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);color:var(--on-night);margin:0 0 34px;line-height:1.4}
+.colophon .col-t span{display:block;font-family:var(--sans);font-size:14px;color:var(--on-night-2);margin-top:6px}
+.colophon dl{margin:0;border-top:1px solid var(--line-n)}
+.colophon dl div{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line-n)}
+.colophon dt{font-size:13.5px;color:#E8B07A;letter-spacing:.06em}
+.colophon dd{margin:0;font-size:14.5px;line-height:1.75}
+.colophon a{color:var(--on-night);text-decoration:underline;text-decoration-color:rgba(237,234,227,.3);text-underline-offset:3px}
+.colophon .col-end{margin:34px 0 0;font-family:var(--serif);font-size:14px;color:var(--on-night-2);letter-spacing:.06em}
+
+@media (max-width:860px){
+  .weft-body,.weft.r .weft-body{grid-template-columns:1fr}
+  .weft.r .tp{order:0}
+  .ng{grid-template-columns:1fr}
+  .works{grid-template-columns:1fr}
+  .works li{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding:18px 0}
+  .lamp-epi .theme{grid-template-columns:1fr}
+  .lamp-epi .theme div{border-right:0;border-bottom:1px solid var(--line-n);padding:14px 4px}
+  .portrait.small-print{justify-self:start;max-width:260px}
+}
+@media (max-width:560px){
+  .colophon dl div{grid-template-columns:1fr;gap:4px}
+  .weft .tag{border-left:0;padding-left:0;width:100%}
+  .knots li{grid-template-columns:52px 1fr;font-size:14.5px}
+  .ng-slots button{grid-template-columns:18px 58px 1fr;gap:10px}
+}
+.yt::after{left:auto;top:auto;right:clamp(14px,2vw,24px);bottom:clamp(14px,2vw,24px);width:44px;height:44px;margin:0;background-size:20px;z-index:2}
+.yt .poster{padding-right:84px}
+@media (max-width:760px){
+  .vids.three .yt .poster{padding:12px 12px 12px 12px}
+  .vids.three .yt .poster b{font-size:15px}
+  .vids.three .yt .poster em,.vids.three .yt .poster .pf{display:none}
+  .vids.three .yt::after{width:30px;height:30px;right:8px;bottom:8px;background-size:14px}
+  .vids.three .yt .poster{padding-right:44px}
+}
